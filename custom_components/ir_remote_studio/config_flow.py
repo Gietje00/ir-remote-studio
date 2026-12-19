@@ -1,4 +1,6 @@
 """One independently addressable TCL per MQTT topic."""
+import re
+
 import voluptuous as vol
 from homeassistant import config_entries
 from homeassistant.core import callback
@@ -19,16 +21,32 @@ class Flow(config_entries.ConfigFlow, domain=DOMAIN):
     VERSION = 1
 
     async def async_step_user(self, user_input=None):
-        if user_input is not None:
-            await self.async_set_unique_id(user_input["mqtt_topic"])
-            self._abort_if_unique_id_configured()
-            return self.async_create_entry(title=user_input["name"], data=user_input)
         topic = getattr(self.hass.data.get(DOMAIN), "topic", TOPIC_DEFAULT)
-        return self.async_show_form(step_id="user", data_schema=vol.Schema({
-            vol.Required("name", default="TCL Airco"): vol.All(str, str.strip, vol.Length(min=1, max=50)),
-            vol.Required("mqtt_topic", default=topic): vol.All(str, vol.Match(r"^[A-Za-z0-9_-]{1,100}\Z")),
-            sensor_field(None): sensor_selector(),
-        }))
+        values = {"name": "TCL Airco", "mqtt_topic": topic}
+        errors = {}
+        if user_input is not None:
+            values.update(user_input)
+            name = values["name"] = values["name"].strip()
+            topic = values["mqtt_topic"] = values["mqtt_topic"].strip()
+            if not 1 <= len(name) <= 50:
+                errors["name"] = "invalid_name"
+            if not re.fullmatch(r"[A-Za-z0-9_-]{1,100}", topic):
+                errors["mqtt_topic"] = "invalid_topic"
+            if not errors:
+                await self.async_set_unique_id(topic)
+                self._abort_if_unique_id_configured()
+                return self.async_create_entry(title=name, data=values)
+
+        # Only expose serializable fields to the Home Assistant frontend.
+        return self.async_show_form(
+            step_id="user",
+            errors=errors,
+            data_schema=vol.Schema({
+                vol.Required("name", default=values["name"]): str,
+                vol.Required("mqtt_topic", default=values["mqtt_topic"]): str,
+                sensor_field(values.get("sensor")): sensor_selector(),
+            }),
+        )
 
     @staticmethod
     @callback

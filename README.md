@@ -1,4 +1,4 @@
-# IR Remote Studio 2.0.0
+# IR Remote Studio 2.0.1
 
 Home Assistant met Tasmota MQTT en TCL112AC. De bestaande knoppenkaart blijft bruikbaar. De airco verschijnt ook als climate-entiteit.
 

@@ -1,4 +1,4 @@
-/** IR Remote Studio — Home Assistant custom card, v2.0.0.
+/** IR Remote Studio — Home Assistant custom card, v2.0.1.
  * Requires custom_components/ir_remote_studio. No external JS dependencies.
  */
 const IR_GROUPS = ["top", "function", "up", "middle", "down", "bottom", "volume", "extra"];

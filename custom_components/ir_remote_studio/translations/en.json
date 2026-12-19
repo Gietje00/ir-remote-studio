@@ -1,1 +1,30 @@
-{"config":{"step":{"user":{"title":"Add TCL air conditioner","data":{"name":"Name","mqtt_topic":"Tasmota MQTT topic","sensor":"Room temperature (optional)"}}},"abort":{"already_configured":"Topic already in use."}},"options":{"step":{"init":{"data":{"sensor":"Room temperature (optional)"}}}}}
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Add TCL air conditioner",
+        "data": {
+          "name": "Name",
+          "mqtt_topic": "Tasmota MQTT topic",
+          "sensor": "Room temperature (optional)"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "Topic already in use."
+    },
+    "error": {
+      "invalid_name": "Enter a name of 1 to 50 characters.",
+      "invalid_topic": "Enter the Tasmota topic without tele/ or /RESULT. Use up to 100 letters, digits, hyphens or underscores."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "sensor": "Room temperature (optional)"
+        }
+      }
+    }
+  }
+}

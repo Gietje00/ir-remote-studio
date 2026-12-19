@@ -354,7 +354,7 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
     await hass.http.async_register_static_paths([
         StaticPathConfig(url, str(Path(__file__).with_name("card.js")), False)
     ])
-    frontend.add_extra_js_url(hass, url + "?v=2.0.0")
+    frontend.add_extra_js_url(hass, url + "?v=2.0.1")
     studio = RemoteStudio(hass, topic)
     await studio.start()
     hass.data[DOMAIN] = studio

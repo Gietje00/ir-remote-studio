@@ -1,1 +1,32 @@
-{"config":{"step":{"user":{"title":"TCL-airco toevoegen","description":"Gebruik het MQTT-topic van de Athom bij deze airco. Eén TCL per controller.","data":{"name":"Naam","mqtt_topic":"Tasmota MQTT-topic","sensor":"Kamertemperatuur (optioneel)"}}},"abort":{"already_configured":"Dit topic heeft al een TCL-airco."}},"options":{"step":{"init":{"title":"Temperatuurweergave","data":{"sensor":"Kamertemperatuur (optioneel)"}}}}}
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "TCL-airco toevoegen",
+        "description": "Gebruik het MQTT-topic van de Athom bij deze airco. Eén TCL per controller.",
+        "data": {
+          "name": "Naam",
+          "mqtt_topic": "Tasmota MQTT-topic",
+          "sensor": "Kamertemperatuur (optioneel)"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "Dit topic heeft al een TCL-airco."
+    },
+    "error": {
+      "invalid_name": "Vul een naam van 1 tot 50 tekens in.",
+      "invalid_topic": "Vul alleen het Tasmota-topic in, zonder tele/ of /RESULT. Gebruik maximaal 100 letters, cijfers, streepjes of underscores."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Temperatuurweergave",
+        "data": {
+          "sensor": "Kamertemperatuur (optioneel)"
+        }
+      }
+    }
+  }
+}

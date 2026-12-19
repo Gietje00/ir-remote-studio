@@ -1,0 +1,1 @@
+{"config":{"step":{"user":{"title":"Add TCL air conditioner","data":{"name":"Name","mqtt_topic":"Tasmota MQTT topic","sensor":"Room temperature (optional)"}}},"abort":{"already_configured":"Topic already in use."}},"options":{"step":{"init":{"data":{"sensor":"Room temperature (optional)"}}}}}

@@ -1,0 +1,14 @@
+press:
+  name: IR-knop indrukken
+  description: Stuur een ingeleerde knop naar de standaardcontroller.
+  fields:
+    remote_id:
+      required: true
+      example: beamer
+      selector:
+        text:
+    button_id:
+      required: true
+      example: power_on
+      selector:
+        text:

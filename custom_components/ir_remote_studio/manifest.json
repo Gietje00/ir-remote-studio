@@ -1,0 +1,18 @@
+{
+  "domain": "ir_remote_studio",
+  "name": "IR Remote Studio",
+  "version": "2.0.0",
+  "dependencies": [
+    "mqtt",
+    "frontend",
+    "http"
+  ],
+  "codeowners": [
+    "@Gietje00"
+  ],
+  "documentation": "https://github.com/Gietje00/ir-remote-studio",
+  "integration_type": "hub",
+  "iot_class": "local_push",
+  "config_flow": true,
+  "issue_tracker": "https://github.com/Gietje00/ir-remote-studio/issues"
+}

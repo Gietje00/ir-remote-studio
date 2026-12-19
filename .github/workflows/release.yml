@@ -1,0 +1,38 @@
+name: Test and publish IR Remote Studio
+on:
+  push:
+    branches: [main]
+    paths: ['custom_components/ir_remote_studio/manifest.json']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          python3 -m compileall -q custom_components
+          python3 tests/check.py
+          node --check custom_components/ir_remote_studio/card.js
+          node tests/card.cjs
+  release:
+    if: github.ref == 'refs/heads/main'
+    needs: verify
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Publish new manifest version only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          version=$(jq -er '.version | select(test("^[0-9]+[.][0-9]+[.][0-9]+$"))' custom_components/ir_remote_studio/manifest.json)
+          if gh release view "v$version" >/dev/null 2>&1; then exit 0; fi
+          gh release create "v$version" --target "$GITHUB_SHA" --title "IR Remote Studio $version" --generate-notes
